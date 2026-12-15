@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study studio</title>
+  <link rel="stylesheet" href="/static/studio.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="bar"><span class="brand">Evidence-led study studio</span><span id="sync" role="status"></span></header>
+  <main>
+    <form id="login" hidden>
+      <h1>Sign in</h1>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+      <p id="login-error" role="alert"></p>
+    </form>
+    <div id="app" class="sprint" hidden></div>
+  </main>
+</body>
+</html>

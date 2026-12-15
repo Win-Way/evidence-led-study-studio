@@ -1,0 +1,37 @@
+/* Lac scene: every state change is a data-value selector, so the spec stays the single source of truth. */
+.lac .cell{fill:#f2f8f6;stroke:#d4e1df}
+.lac .lbl{font:700 17px system-ui,sans-serif;fill:#153645}.lac .small{font-size:14px}
+.lac .site-lbl{font:600 14px system-ui,sans-serif;fill:#58717a;text-anchor:middle}
+.lac .mol{font:700 14px system-ui,sans-serif;fill:#153645;text-anchor:middle}.lac .mol.light{fill:#fff;font-size:17px}
+.lac .sig{transition:opacity .6s}
+.lac [data-var="glucose"][data-value="low"],.lac [data-var="cAMP"][data-value="low"],
+.lac [data-var="lactose"][data-value="low"],.lac [data-var="allolactose"][data-value="absent"]{opacity:.16}
+.lac .glc{fill:#f0c35a;stroke:#a77b17;stroke-width:1.5}
+.lac .lac-sugar{fill:#9fd0e6;stroke:#3f86a6;stroke-width:1.5}
+.lac .camp{fill:#e07b39;stroke:#9c4a15;stroke-width:1.2}
+.lac .allo{fill:#c78ee0;stroke:#7a3f98;stroke-width:1.2}
+.lac .dna{stroke:#3d5a80;stroke-width:4}
+.lac .site{fill:#fff;stroke:#3d5a80;stroke-width:1.5;transition:fill .5s}
+.lac rect.site[data-var="capSite"][data-value="bound"],.lac rect.site[data-var="operator"][data-value="laci"]{fill:#ffe9b3}
+.lac .genes{fill:#dfe8f2;stroke:#3d5a80;stroke-width:1.5}
+.lac .mover{transition:transform 1s cubic-bezier(.4,0,.2,1),opacity .8s}
+.lac .cap-body{fill:#f3a76b;stroke:#9c4a15;stroke-width:2}
+.lac .cap-camp{transition:opacity .5s}
+.lac g.cap[data-value="empty"]{transform:translate(0,-118px);opacity:.45}
+.lac g.cap[data-value="empty"] .cap-camp{opacity:0}
+.lac .rnap-body{fill:#137d73;stroke:#0b4f49;stroke-width:2;transition:fill-opacity .6s}
+.lac g.rnap[data-value="weak"]{transform:translate(0,-16px)}
+.lac g.rnap[data-value="weak"] .rnap-body{fill-opacity:.5;stroke-dasharray:6 5}
+.lac g.rnap[data-value="blocked"]{transform:translate(0,-40px);opacity:.4}
+.lac .laci-body{fill:#7554a6;stroke:#3f2a63;stroke-width:1.5}
+.lac .laci-allo{opacity:0;transition:opacity .5s}
+.lac g.laci[data-value="empty"]{transform:translate(250px,-96px)}
+.lac g.laci[data-value="empty"] .laci-allo{opacity:1}
+.lac .mrna{fill:none;stroke:#c0504d;stroke-width:5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.1s ease-out}
+.lac .mrna[data-value="basal"]{stroke-dashoffset:95}
+.lac .mrna[data-value="low"]{stroke-dashoffset:68}
+.lac .mrna[data-value="high"]{stroke-dashoffset:0;animation:lac-pulse 1.6s linear infinite}
+@keyframes lac-pulse{50%{stroke-width:7}}
+.lac .meter-bg{fill:#d4e1df}
+.lac .meter{fill:#c0504d;transform-box:fill-box;transform-origin:left center;transform:scaleX(.03);transition:transform 1s ease-out}
+@media (prefers-reduced-motion:reduce){.lac .mover,.lac .meter,.lac .mrna,.lac .sig{transition:none}.lac .mrna{animation:none!important}}

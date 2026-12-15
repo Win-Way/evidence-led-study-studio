@@ -1,0 +1,333 @@
+{
+  "title": "Exam sprint",
+  "course": "Sample course",
+  "intro": "One card per known gap. Each card: see the cause-and-effect chain, read the full-mark answer, check one link, then write it from memory and mark yourself strictly.",
+  "examDate": null,
+  "cards": [
+    {
+      "id": "lac-operon",
+      "group": "Gene regulation",
+      "source": "Sample · replace with the assessment where marks were lost",
+      "title": "Lac operon: carry glucose all the way to CAP",
+      "question": "Glucose high, lactose high: for the operator, CAP-binding site and promoter, state what is bound, then predict transcription.",
+      "simulator": "lac",
+      "chain": [
+        {
+          "label": "Activator arm",
+          "steps": [
+            [
+              "High glucose",
+              "lowers"
+            ],
+            [
+              "cAMP",
+              "so CAP lacks cAMP"
+            ],
+            [
+              "CAP leaves its site",
+              "so"
+            ],
+            [
+              "RNAP recruited weakly",
+              null
+            ]
+          ]
+        },
+        {
+          "label": "Repressor arm",
+          "steps": [
+            [
+              "High lactose",
+              "makes"
+            ],
+            [
+              "Allolactose",
+              "binds LacI and lowers its affinity"
+            ],
+            [
+              "LacI leaves the operator",
+              "so"
+            ],
+            [
+              "Promoter open",
+              null
+            ]
+          ]
+        },
+        {
+          "label": "Combine",
+          "steps": [
+            [
+              "Repression off + activation off",
+              "gives"
+            ],
+            [
+              "Low transcription, above basal",
+              null
+            ]
+          ]
+        }
+      ],
+      "answer": [
+        "Operator: empty. Allolactose binds LacI and lowers its affinity for the operator.",
+        "CAP site: empty. High glucose keeps cAMP low, and CAP needs cAMP to bind its site.",
+        "Promoter: RNA polymerase binds weakly; strong recruitment needs CAP–cAMP.",
+        "Output: low transcription, above the repressed basal level. Repression is relieved and activation is missing."
+      ],
+      "trap": "\"Basal\" means the repressed state, and \"cells prefer glucose\" names no mechanism. Say what occupies each DNA site.",
+      "check": {
+        "prompt": "Glucose high, lactose high. LacI has let go, so what keeps transcription low?",
+        "options": [
+          "Low cAMP leaves CAP off its site, so RNA polymerase is recruited only weakly",
+          "Glucose binds LacI and puts it back on the operator",
+          "Allolactose blocks the promoter"
+        ],
+        "correct": 0,
+        "why": "Removing a repressor and activating are separate steps."
+      }
+    },
+    {
+      "id": "mismatch-repair",
+      "group": "DNA repair",
+      "source": "Sample · replace with the assessment where marks were lost",
+      "title": "Mismatch repair: how the cell picks the wrong strand",
+      "question": "Explain how E. coli mismatch repair corrects the newly made strand rather than the parental one.",
+      "chain": [
+        {
+          "label": "Why a strand signal is needed",
+          "steps": [
+            [
+              "A mismatch doesn't show which base is wrong",
+              "so"
+            ],
+            [
+              "Dam methylates GATC on the parental strand",
+              "right after replication"
+            ],
+            [
+              "The new strand is briefly unmethylated",
+              null
+            ]
+          ]
+        },
+        {
+          "label": "Repair steps",
+          "steps": [
+            [
+              "MutS finds the mismatch",
+              "recruits"
+            ],
+            [
+              "MutL",
+              "activates"
+            ],
+            [
+              "MutH nicks the unmethylated strand at GATC",
+              "then"
+            ],
+            [
+              "Helicase + exonuclease remove past the mismatch",
+              "then"
+            ],
+            [
+              "Polymerase refills; ligase seals",
+              null
+            ]
+          ]
+        }
+      ],
+      "answer": [
+        "MutS recognizes the mismatch; MutL links recognition to MutH.",
+        "Strand choice: just after replication GATC is hemimethylated. The parental strand is methylated by Dam and the daughter strand is not yet.",
+        "MutH nicks the unmethylated daughter strand at a GATC site, which can be far from the mismatch.",
+        "Helicase and an exonuclease remove that strand through the mismatch; DNA polymerase resynthesizes it using the parental template; ligase seals the nick."
+      ],
+      "trap": "MutH does not cut at the mismatch. It cuts at GATC on the unmethylated strand.",
+      "check": {
+        "prompt": "How does E. coli know which strand holds the wrong base?",
+        "options": [
+          "The new strand is temporarily unmethylated at GATC",
+          "MutS can read which base is incorrect",
+          "The wrong base is always the purine"
+        ],
+        "correct": 0,
+        "why": "Hemimethylation marks the daughter strand for a short window."
+      }
+    },
+    {
+      "id": "controls",
+      "group": "Experimental design",
+      "source": "Sample · replace with the assessment where marks were lost",
+      "title": "Controls: say what is missing and what it rules out",
+      "question": "In an enzyme assay, name a negative and a positive control and explain what each one rules out.",
+      "table": {
+        "headers": [
+          "Control",
+          "What is changed",
+          "Expected result",
+          "What it rules out"
+        ],
+        "rows": [
+          [
+            "No-enzyme (negative)",
+            "Leave out the enzyme",
+            "No product",
+            "Product forming without the enzyme (contamination, spontaneous reaction)"
+          ],
+          [
+            "No-substrate (negative)",
+            "Leave out the substrate",
+            "No product",
+            "Signal from contaminating substrate or the detection method itself"
+          ],
+          [
+            "Known-active (positive)",
+            "Use an enzyme known to work",
+            "Product",
+            "A failed assay being misread as \"no activity\""
+          ]
+        ]
+      },
+      "chain": [
+        {
+          "label": "Negative control",
+          "steps": [
+            [
+              "Remove one component",
+              "if no product"
+            ],
+            [
+              "Product depends on that component",
+              "rules out"
+            ],
+            [
+              "Contamination or background signal",
+              null
+            ]
+          ]
+        },
+        {
+          "label": "Positive control",
+          "steps": [
+            [
+              "Known-working sample",
+              "if product"
+            ],
+            [
+              "The assay can detect activity",
+              "rules out"
+            ],
+            [
+              "A false negative",
+              null
+            ]
+          ]
+        }
+      ],
+      "answer": [
+        "Name each control by what is missing or substituted, not by what it \"tests\".",
+        "Negative control: leaving out a component gives no product, showing the result depends on that component and ruling out contamination or background.",
+        "Positive control: a known-active sample gives product, showing the assay works, so a negative result elsewhere is real.",
+        "Tie each control to the specific alternative explanation it eliminates."
+      ],
+      "trap": "Describing a control lane as \"testing the reaction\". A control is defined by what is missing and by the explanation it rules out.",
+      "check": {
+        "prompt": "A lane has the enzyme but no substrate. What is it for?",
+        "options": [
+          "It rules out product signal coming from contaminating substrate or the detection method",
+          "It measures the reaction rate",
+          "It is a positive control"
+        ],
+        "correct": 0,
+        "why": "Remove one component, see no product: the product depends on that component."
+      }
+    },
+    {
+      "id": "market-shock",
+      "group": "Economics",
+      "source": "Sample · replace with the assessment where marks were lost",
+      "title": "Two shocks at once: why quantity becomes ambiguous",
+      "question": "Demand for a good rises while a cost shock reduces supply. Predict the effect on equilibrium price and quantity.",
+      "simulator": "market",
+      "chain": [
+        {
+          "label": "Demand",
+          "steps": [
+            [
+              "Demand rises",
+              "shifts"
+            ],
+            [
+              "Demand curve right",
+              "pushes"
+            ],
+            [
+              "Price up, quantity up",
+              null
+            ]
+          ]
+        },
+        {
+          "label": "Supply",
+          "steps": [
+            [
+              "Cost shock",
+              "shifts"
+            ],
+            [
+              "Supply curve left",
+              "pushes"
+            ],
+            [
+              "Price up, quantity down",
+              null
+            ]
+          ]
+        },
+        {
+          "label": "Combine",
+          "steps": [
+            [
+              "Price: both push up",
+              "so"
+            ],
+            [
+              "Price rises for certain",
+              null
+            ]
+          ]
+        },
+        {
+          "label": "",
+          "steps": [
+            [
+              "Quantity: effects oppose",
+              "so"
+            ],
+            [
+              "Quantity ambiguous",
+              null
+            ]
+          ]
+        }
+      ],
+      "answer": [
+        "Demand rises: the demand curve shifts right, pushing price and quantity up.",
+        "Supply falls: the supply curve shifts left, pushing price up and quantity down.",
+        "Price: both shifts raise it, so equilibrium price rises unambiguously.",
+        "Quantity: the shifts push in opposite directions, so the change depends on their relative sizes."
+      ],
+      "trap": "Predicting a definite quantity change. When the two shifts disagree, say it is ambiguous and why.",
+      "check": {
+        "prompt": "Demand rises and supply falls. Which outcome is certain?",
+        "options": [
+          "Price rises",
+          "Quantity rises",
+          "Quantity falls"
+        ],
+        "correct": 0,
+        "why": "Both shifts raise price; their quantity effects cancel in an unknown proportion."
+      }
+    }
+  ]
+}

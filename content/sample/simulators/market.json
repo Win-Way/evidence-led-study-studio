@@ -1,0 +1,42 @@
+{
+  "id": "market",
+  "title": "Supply and demand",
+  "blurb": "No picture needed: shift demand and supply and watch the shortage, price and quantity follow in order.",
+  "inputs": [
+    {"id": "demand", "label": "Demand", "default": "rises", "values": [{"key": "rises", "label": "Rises"}, {"key": "steady", "label": "Steady"}]},
+    {"id": "supply", "label": "Supply", "default": "steady", "values": [{"key": "falls", "label": "Falls (cost shock)"}, {"key": "steady", "label": "Steady"}]}
+  ],
+  "variables": [
+    {"id": "demandCurve", "label": "Demand curve", "rules": [
+      {"when": {"demand": "rises"}, "key": "right", "label": "Shifts right"},
+      {"when": {"demand": "steady"}, "key": "same", "label": "Unchanged"}]},
+    {"id": "supplyCurve", "label": "Supply curve", "rules": [
+      {"when": {"supply": "falls"}, "key": "left", "label": "Shifts left"},
+      {"when": {"supply": "steady"}, "key": "same", "label": "Unchanged"}]},
+    {"id": "gap", "label": "At the old price", "note": "a shortage pushes price up", "rules": [
+      {"when": {"demandCurve": "same", "supplyCurve": "same"}, "key": "none", "label": "Market clears"},
+      {"when": {}, "key": "shortage", "label": "Shortage"}]},
+    {"id": "quantity", "label": "Equilibrium quantity", "rules": [
+      {"when": {"demand": "rises", "supply": "steady"}, "key": "up", "label": "Rises"},
+      {"when": {"demand": "steady", "supply": "falls"}, "key": "down", "label": "Falls"},
+      {"when": {"demand": "rises", "supply": "falls"}, "key": "ambiguous", "label": "Ambiguous: depends on the sizes of the shifts"},
+      {"when": {"demand": "steady", "supply": "steady"}, "key": "same", "label": "Unchanged"}]},
+    {"id": "price", "label": "Equilibrium price", "output": true, "rules": [
+      {"when": {"demand": "rises", "supply": "falls"}, "key": "up-strong", "label": "Rises (both shifts push it up)", "level": 1},
+      {"when": {"gap": "shortage"}, "key": "up", "label": "Rises", "level": 0.65},
+      {"when": {"gap": "none"}, "key": "same", "label": "Unchanged", "level": 0.35}]}
+  ],
+  "arms": [
+    {"label": "Demand arm", "rules": [
+      {"when": {"demand": "rises"}, "steps": [["Buyers want more at every price", "shifts"], ["Demand curve right", "creates"], ["Shortage at the old price", "pushes"], ["Price up, quantity up", null]]},
+      {"when": {"demand": "steady"}, "steps": [["Demand steady", "no change to"], ["Demand curve", null]]}]},
+    {"label": "Supply arm", "rules": [
+      {"when": {"supply": "falls"}, "steps": [["Higher production costs", "shifts"], ["Supply curve left", "creates"], ["Shortage at the old price", "pushes"], ["Price up, quantity down", null]]},
+      {"when": {"supply": "steady"}, "steps": [["Supply steady", "no change to"], ["Supply curve", null]]}]},
+    {"label": "Result", "rules": [
+      {"when": {"price": "up-strong"}, "steps": [["Both push price up", "but"], ["Quantity effects oppose", "so"], ["Price up; quantity ambiguous", null]]},
+      {"when": {"price": "up"}, "steps": [["One shift", "gives"], ["Price up", null]]},
+      {"when": {"price": "same"}, "steps": [["No shift", "gives"], ["No change", null]]}]}
+  ],
+  "phases": [["demand", "supply"], ["demandCurve", "supplyCurve"], ["gap"], ["quantity", "price"]]
+}

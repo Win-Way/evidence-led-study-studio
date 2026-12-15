@@ -1,0 +1,47 @@
+{
+  "id": "lac",
+  "title": "Lac operon",
+  "blurb": "Change glucose and lactose and watch cAMP, CAP, LacI and RNA polymerase respond step by step.",
+  "inputs": [
+    {"id": "glucose", "label": "Glucose", "default": "high", "values": [{"key": "high", "label": "High"}, {"key": "low", "label": "Low"}]},
+    {"id": "lactose", "label": "Lactose", "default": "high", "values": [{"key": "high", "label": "High"}, {"key": "low", "label": "Low"}]}
+  ],
+  "variables": [
+    {"id": "cAMP", "label": "cAMP", "note": "glucose lowers cAMP", "rules": [
+      {"when": {"glucose": "high"}, "key": "low", "label": "Low"},
+      {"when": {"glucose": "low"}, "key": "high", "label": "High"}]},
+    {"id": "allolactose", "label": "Allolactose", "note": "made from lactose", "rules": [
+      {"when": {"lactose": "high"}, "key": "present", "label": "Present"},
+      {"when": {"lactose": "low"}, "key": "absent", "label": "Absent"}]},
+    {"id": "capSite", "label": "CAP site", "note": "CAP binds DNA only with cAMP", "rules": [
+      {"when": {"cAMP": "high"}, "key": "bound", "label": "CAP–cAMP bound"},
+      {"when": {"cAMP": "low"}, "key": "empty", "label": "Empty"}]},
+    {"id": "operator", "label": "Operator", "note": "allolactose pulls LacI off", "rules": [
+      {"when": {"allolactose": "absent"}, "key": "laci", "label": "LacI bound"},
+      {"when": {"allolactose": "present"}, "key": "empty", "label": "Empty"}]},
+    {"id": "promoter", "label": "Promoter (RNAP)", "rules": [
+      {"when": {"operator": "laci"}, "key": "blocked", "label": "Blocked: LacI stops transcription"},
+      {"when": {"capSite": "bound"}, "key": "strong", "label": "Strongly recruited by CAP–cAMP"},
+      {"when": {"capSite": "empty"}, "key": "weak", "label": "Weak, partial binding"}]},
+    {"id": "transcription", "label": "Transcription", "output": true, "rules": [
+      {"when": {"operator": "laci"}, "key": "basal", "label": "Repressed (basal)", "level": 0.05},
+      {"when": {"capSite": "bound"}, "key": "high", "label": "High", "level": 1},
+      {"when": {"capSite": "empty"}, "key": "low", "label": "Low, but above basal", "level": 0.32}]}
+  ],
+  "arms": [
+    {"label": "Activator arm", "rules": [
+      {"when": {"glucose": "high", "operator": "empty"}, "steps": [["High glucose", "lowers"], ["cAMP low", "so CAP lacks cAMP"], ["CAP off its site", "so"], ["RNAP recruited weakly", null]]},
+      {"when": {"glucose": "high", "operator": "laci"}, "steps": [["High glucose", "lowers"], ["cAMP low", "so CAP lacks cAMP"], ["CAP off its site", "so"], ["No CAP help, and LacI blocks", null]]},
+      {"when": {"glucose": "low", "operator": "empty"}, "steps": [["Low glucose", "raises"], ["cAMP high", "binds CAP"], ["CAP–cAMP on its site", "so"], ["RNAP recruited strongly", null]]},
+      {"when": {"glucose": "low", "operator": "laci"}, "steps": [["Low glucose", "raises"], ["cAMP high", "binds CAP"], ["CAP–cAMP on its site", "so"], ["CAP would help, but LacI blocks", null]]}]},
+    {"label": "Repressor arm", "rules": [
+      {"when": {"lactose": "high"}, "steps": [["Lactose present", "makes"], ["Allolactose", "binds LacI"], ["LacI leaves the operator", "so"], ["Promoter not blocked", null]]},
+      {"when": {"lactose": "low"}, "steps": [["No lactose", "means"], ["No allolactose", "so LacI stays active"], ["LacI on the operator", "so"], ["Transcription blocked", null]]}]},
+    {"label": "Result", "rules": [
+      {"when": {"transcription": "basal"}, "steps": [["Repressor on", "overrides"], ["Activator state", "gives"], ["Repressed (basal)", null]]},
+      {"when": {"transcription": "low"}, "steps": [["Repression off", "+"], ["Activation off", "gives"], ["Low, but above basal", null]]},
+      {"when": {"transcription": "high"}, "steps": [["Repression off", "+"], ["Activation on", "gives"], ["High", null]]}]}
+  ],
+  "phases": [["glucose", "lactose"], ["cAMP", "allolactose"], ["capSite", "operator"], ["promoter"], ["transcription"]],
+  "scene": {"svg": "simulators/lac.svg", "css": "simulators/lac.css"}
+}

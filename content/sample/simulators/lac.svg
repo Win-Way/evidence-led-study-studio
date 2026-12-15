@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" class="lac">
+  <rect x="4" y="4" width="752" height="332" rx="14" class="cell"/>
+  <g data-var="glucose" class="sig">
+    <text x="24" y="34" class="lbl">Glucose</text>
+    <polygon class="glc" points="53,71.5 40,79 27,71.5 27,56.5 40,49 53,56.5"/>
+    <polygon class="glc" points="95,71.5 82,79 69,71.5 69,56.5 82,49 95,56.5"/>
+    <polygon class="glc" points="137,71.5 124,79 111,71.5 111,56.5 124,49 137,56.5"/>
+    <polygon class="glc" points="179,71.5 166,79 153,71.5 153,56.5 166,49 179,56.5"/>
+  </g>
+  <g data-var="cAMP" class="sig">
+    <text x="214" y="34" class="lbl">cAMP</text>
+    <circle cx="226" cy="60" r="7" class="camp"/><circle cx="252" cy="74" r="7" class="camp"/><circle cx="278" cy="58" r="7" class="camp"/>
+    <circle cx="304" cy="76" r="7" class="camp"/><circle cx="330" cy="62" r="7" class="camp"/><circle cx="240" cy="94" r="7" class="camp"/><circle cx="290" cy="96" r="7" class="camp"/>
+  </g>
+  <g data-var="lactose" class="sig">
+    <text x="390" y="34" class="lbl">Lactose</text>
+    <polygon class="lac-sugar" points="414.4,70 404,76 393.6,70 393.6,58 404,52 414.4,58"/><polygon class="lac-sugar" points="434.4,80 424,86 413.6,80 413.6,68 424,62 434.4,68"/>
+    <polygon class="lac-sugar" points="462.4,70 452,76 441.6,70 441.6,58 452,52 462.4,58"/><polygon class="lac-sugar" points="482.4,80 472,86 461.6,80 461.6,68 472,62 482.4,68"/>
+    <polygon class="lac-sugar" points="510.4,70 500,76 489.6,70 489.6,58 500,52 510.4,58"/><polygon class="lac-sugar" points="530.4,80 520,86 509.6,80 509.6,68 520,62 530.4,68"/>
+  </g>
+  <g data-var="allolactose" class="sig">
+    <text x="566" y="34" class="lbl">Allolactose</text>
+    <polygon class="allo" points="582,52 592,62 582,72 572,62"/><polygon class="allo" points="612,68 622,78 612,88 602,78"/>
+    <polygon class="allo" points="642,50 652,60 642,70 632,60"/><polygon class="allo" points="672,70 682,80 672,90 662,80"/>
+    <polygon class="allo" points="702,54 712,64 702,74 692,64"/>
+  </g>
+  <line x1="20" y1="276" x2="740" y2="276" class="dna"/><line x1="20" y1="284" x2="740" y2="284" class="dna"/>
+  <rect data-var="capSite" x="60" y="270" width="104" height="20" class="site"/>
+  <rect x="176" y="270" width="150" height="20" class="site"/>
+  <rect data-var="operator" x="338" y="270" width="104" height="20" class="site op"/>
+  <rect x="456" y="270" width="284" height="20" class="genes"/>
+  <text x="112" y="312" class="site-lbl">CAP site</text><text x="251" y="312" class="site-lbl">Promoter</text>
+  <text x="390" y="312" class="site-lbl">Operator</text><text x="598" y="312" class="site-lbl">lacZ · lacY · lacA</text>
+  <path data-var="transcription" class="mrna" pathLength="100" d="M470 232 q 16 -16 32 0 t 32 0 t 32 0 t 32 0 t 32 0 t 32 0 t 32 0 t 32 0"/>
+  <g data-var="capSite" class="mover cap">
+    <ellipse cx="94" cy="244" rx="30" ry="22" class="cap-body"/><ellipse cx="132" cy="244" rx="30" ry="22" class="cap-body"/>
+    <circle cx="94" cy="236" r="6" class="camp cap-camp"/><circle cx="132" cy="236" r="6" class="camp cap-camp"/>
+    <text x="113" y="256" class="mol">CAP</text>
+  </g>
+  <g data-var="promoter" class="mover rnap">
+    <rect x="186" y="214" width="132" height="52" rx="24" class="rnap-body"/><text x="252" y="246" class="mol light">RNAP</text>
+  </g>
+  <g data-var="operator" class="mover laci">
+    <rect x="350" y="222" width="38" height="22" rx="6" class="laci-body"/><rect x="392" y="222" width="38" height="22" rx="6" class="laci-body"/>
+    <rect x="350" y="246" width="38" height="22" rx="6" class="laci-body"/><rect x="392" y="246" width="38" height="22" rx="6" class="laci-body"/>
+    <polygon class="allo laci-allo" points="390,204 398,212 390,220 382,212"/>
+    <text x="390" y="200" class="mol">LacI</text>
+  </g>
+  <text x="456" y="330" class="lbl small">Transcription</text>
+  <rect x="560" y="320" width="180" height="12" rx="6" class="meter-bg"/>
+  <rect data-level="transcription" x="560" y="320" width="180" height="12" rx="6" class="meter"/>
+</svg>
